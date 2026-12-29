@@ -91,7 +91,7 @@
 const API = 'https://wscheme.llamasj.com';
 const KIND = 'scheme';
 const START_TIMEOUT_MS = 30000;
-const DEFAULT = "(define (setup)\n  (size 640 360))\n\n(define (draw)\n  (background 20)\n  (ellipse mouse-x mouse-y 40 40))";
+const DEFAULT = "(import (processing))\n\n(define (setup)\n  (size 640 360))\n\n(define (draw)\n  (background 20)\n  (ellipse mouse-x mouse-y 40 40))";
 
 const editor = CodeMirror(document.getElementById('code'), {
   mode: 'schememode', theme: 'schememode', lineNumbers: true, indentUnit: 2, tabSize: 2,

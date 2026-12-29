@@ -1,0 +1,23 @@
+(define-record-type ground (make-ground-record x1 y1 x2 y2 x y len rot)
+  ground?
+  (x1 ground-x1 set-ground-x1!)
+  (y1 ground-y1 set-ground-y1!)
+  (x2 ground-x2 set-ground-x2!)
+  (y2 ground-y2 set-ground-y2!)
+  (x ground-x set-ground-x!)
+  (y ground-y set-ground-y!)
+  (len ground-len set-ground-len!)
+  (rot ground-rot set-ground-rot!))
+
+; Constructor
+(define (make-ground x1 y1 x2 y2)
+  (let ((self (make-ground-record 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0)))
+    (set-ground-x1! self x1)
+    (set-ground-y1! self y1)
+    (set-ground-x2! self x2)
+    (set-ground-y2! self y2)
+    (set-ground-x! self (/ (+ x1 x2) 2))
+    (set-ground-y! self (/ (+ y1 y2) 2))
+    (set-ground-len! self (dist x1 y1 x2 y2))
+    (set-ground-rot! self (atan2 (- y2 y1) (- x2 x1)))
+    self))

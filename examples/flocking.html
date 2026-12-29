@@ -50,7 +50,19 @@
       .content { padding: 2rem 1.25rem; }
       .preview-wrap { max-width: 100%; }
       pre { font-size: 12px; }
-    }</style>
+    }
+    @media (max-width: 768px) { .files { max-width: calc(100vw - 2.5rem); } }
+    .file-tabs { display: flex; flex-wrap: wrap; align-items: flex-end; border-bottom: 1px solid #e0e0e0; margin-bottom: 0.75rem; }
+    .file-tabs button { background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 0.5rem 0.9rem; font-size: 13px; color: #555; cursor: pointer; }
+    .file-tabs button:hover { color: #111; }
+    .file-tab { font-family: "SF Mono","Fira Code",monospace; }
+    .file-tabs .file-tab[aria-pressed="true"] { color: #111; font-weight: 600; border-bottom-color: #8a4fd1; }
+    .file-tabs .file-expand { margin-left: auto; font-family: inherit; }
+    .file-name { font-family: "SF Mono","Fira Code",monospace; font-size: 14px; font-weight: 600; color: #555; margin: 1.75rem 0 0.5rem; }
+    .files:not(.expanded) .file-name, .files:not(.expanded) .file-panel:not(.active) { display: none; }
+    body.dark-mode .file-tabs { border-color: #313244; }
+    body.dark-mode .file-tabs button { color: #a6adc8; }
+    body.dark-mode .file-tabs button:hover, body.dark-mode .file-tabs .file-tab[aria-pressed="true"] { color: #cdd6f4; }</style>
 </head>
 <body>
 <nav id="site-nav">
@@ -243,6 +255,10 @@ function draw() {
 function mousePressed() {
   flock.addBoid(new Boid(mouseX, mouseY));
 }<\/script></body></html>`);doc.close();})();</script>
+    <p>Scheme Mode 0.1.0 runs the first tab only. To run this one, paste the files into a single tab, in this order.</p>
+    <div class="files">
+    <div class="file-tabs"><button type="button" class="file-tab" aria-pressed="true" onclick="showFile(0)">Flocking.scm</button><button type="button" class="file-tab" aria-pressed="false" onclick="showFile(1)">Boid.scm</button><button type="button" class="file-tab" aria-pressed="false" onclick="showFile(2)">Flock.scm</button><button type="button" class="file-expand" onclick="toggleAllFiles()">Expand all</button></div>
+    <div class="file-panel active"><h2 class="file-name">Flocking.scm</h2>
     <div class="syntax-block">;; Flocking
 ;; by Daniel Shiffman.
 ;;
@@ -254,7 +270,22 @@ function mousePressed() {
 
 (import (processing))
 
-; The Boid class
+(define flock #f)
+
+(define (setup)
+  (size 640 360)
+  (set! flock (make-flock))
+  ; Add an initial set of boids into the system
+  (do ((i 0 (+ i 1))) ((&gt;= i 150))
+    (flock-add-boid flock (make-boid (/ width 2) (/ height 2)))))
+
+(define (draw) (background 50) (flock-run flock))
+
+; Add a new boid into the System
+(define (mouse-pressed) (flock-add-boid flock (make-boid mouse-x mouse-y)))
+</div></div>
+    <div class="file-panel"><h2 class="file-name">Boid.scm</h2>
+    <div class="syntax-block">; The Boid class
 
 (define-record-type boid (make-boid-record position velocity acceleration r maxforce maxspeed)
   boid?
@@ -443,8 +474,9 @@ function mousePressed() {
      ; Steer towards the position
      (boid-seek self sum))
     (else (PVector 0 0))))
-
-; The Flock (a list of Boid objects)
+</div></div>
+    <div class="file-panel"><h2 class="file-name">Flock.scm</h2>
+    <div class="syntax-block">; The Flock (a list of Boid objects)
 
 (define-record-type flock (make-flock-record boids)
   flock?
@@ -464,21 +496,23 @@ function mousePressed() {
 
 (define (flock-add-boid self b)
   (set-flock-boids! self (append (flock-boids self) (list b))))
-
-(define flock #f)
-
-(define (setup)
-  (size 640 360)
-  (set! flock (make-flock))
-  ; Add an initial set of boids into the system
-  (do ((i 0 (+ i 1))) ((&gt;= i 150))
-    (flock-add-boid flock (make-boid (/ width 2) (/ height 2)))))
-
-(define (draw) (background 50) (flock-run flock))
-
-; Add a new boid into the System
-(define (mouse-pressed) (flock-add-boid flock (make-boid mouse-x mouse-y)))
-</div>
+</div></div>
+    <script>function updateFiles(expanded, index) {
+  const files = document.querySelector('.files');
+  files.classList.toggle('expanded', expanded);
+  files.querySelectorAll('.file-panel').forEach((p, i) => p.classList.toggle('active', i === index));
+  files.querySelectorAll('.file-tab').forEach((t, i) => t.setAttribute('aria-pressed', !expanded && i === index));
+  files.querySelector('.file-expand').textContent = expanded ? 'Collapse' : 'Expand all';
+  // an editor that was hidden has to measure itself again
+  files.querySelectorAll('.CodeMirror').forEach(el => el.CodeMirror.refresh());
+}
+function showFile(index) { updateFiles(false, index); }
+function toggleAllFiles() {
+  const files = document.querySelector('.files');
+  const active = [...files.querySelectorAll('.file-panel')].findIndex(p => p.classList.contains('active'));
+  updateFiles(!files.classList.contains('expanded'), active);
+}</script>
+    </div><!-- /files -->
   </div>
 </div>
 <footer>

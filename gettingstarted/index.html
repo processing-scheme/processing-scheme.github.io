@@ -172,7 +172,9 @@
 
     <h2>3. Write your first sketch</h2>
     <p>Every sketch has two functions: <code>setup()</code> runs once when the sketch starts, and <code>draw()</code> runs over and over, once per frame. Type this into the editor:</p>
-    <pre><code>(define (setup)
+    <pre><code>(import (processing))
+
+(define (setup)
   (size 640 360))
 
 (define (draw)
@@ -206,7 +208,7 @@
       </div>
     </div>
 
-    <p>That's a complete sketch. Under the hood it runs as Python on the same engine as Scheme Mode, but everything about writing it looks and feels like any other Processing mode.</p>
+    <p>That's a complete sketch. Under the hood it runs as Python and draws on your graphics card, but everything about writing it looks and feels like any other Processing mode.</p>
 
     <div class="next-steps">
       <a href="/reference">Browse the reference →</a>

@@ -2,17 +2,6 @@
 ;; by Daniel Shiffman.
 ;;
 ;; Demonstration of the basics of motion with vector.
-;; A "Mover" object stores location, velocity, and
-;; acceleration as vectors. The motion is controlled by
-;; affecting the acceleration (in this case towards the mouse).
-; A Mover object
-
-(import (processing))
-
-;; Acceleration with Vectors
-;; by Daniel Shiffman.
-;;
-;; Demonstration of the basics of motion with vector.
 ;; A "Mover" object stores location, velocity, and acceleration as vectors
 ;; The motion is controlled by affecting the acceleration (in this case towards the mouse)
 
@@ -52,15 +41,3 @@
   (stroke-weight 2)
   (fill 127)
   (ellipse (vec-x (mover-location self)) (vec-y (mover-location self)) 48 48))
-
-(define mover #f)
-
-(define (setup) (size 640 360) (set! mover (make-mover)))
-
-(define (draw)
-  (background 0)
-
-  ; Update the location
-  (mover-update mover)
-  ; Display the Mover
-  (mover-display mover))

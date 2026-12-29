@@ -1,0 +1,247 @@
+# Scheme Mode error reference. Each entry becomes a page at /error/<code>.html
+# (clone_mode_sites.py in the C++ site's repository builds them).
+#
+# Fields: code, title, type, message (what the console says), summary, fix,
+# before/after (optional code comparison), notes (optional).
+
+- code: E0001
+  title: A form is never closed
+  type: Syntax Error
+  message: "This form is never closed: it needs a ) at the end"
+  summary: >
+    There are more opening parentheses than closing ones, so Scheme reached the
+    end of the sketch still waiting for a ).
+  fix: >
+    Add the missing ). Put the caret on a parenthesis and the editor marks the
+    one it pairs with, which shows where the count goes wrong.
+  before: |
+    (import (processing))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (background 20)
+      (ellipse 200 150 50 50)
+  after: |
+    (import (processing))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (background 20)
+      (ellipse 200 150 50 50))
+  notes: >
+    A string without its closing quote gives the same message, because the
+    parentheses after it become part of the text.
+
+- code: E0002
+  title: There is one ) too many
+  type: Syntax Error
+  message: "This ) has nothing to close"
+  summary: >
+    A closing parenthesis has no opening one to go with. The form before it was
+    already complete.
+  fix: >
+    Remove the extra ).
+  before: |
+    (import (processing))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (background 20)))
+  after: |
+    (import (processing))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (background 20))
+
+- code: E0003
+  title: Scheme doesn't know this name
+  type: Runtime Error
+  message: "name 'elipse' is not defined"
+  summary: >
+    Nothing with that name exists in the sketch or in Processing. It is usually
+    a typo.
+  fix: >
+    Check the spelling. Processing's names are lowercase with dashes here:
+    noStroke() is (no-stroke) and mouseX is mouse-x.
+  before: |
+    (import (processing))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (elipse 200 150 50 50))
+  after: |
+    (import (processing))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (ellipse 200 150 50 50))
+
+- code: E0004
+  title: A number was called like a function
+  type: Runtime Error
+  message: "'int' object is not callable"
+  summary: >
+    The first thing inside parentheses is always called as a function. (x)
+    calls x, and (x + 5) calls x too, but x is a number.
+  fix: >
+    Write a variable without parentheses, and put the operator first in math:
+    (+ x 5).
+  before: |
+    (import (processing))
+
+    (define x 10)
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (ellipse (x + 5) 150 50 50))
+  after: |
+    (import (processing))
+
+    (define x 10)
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (ellipse (+ x 5) 150 50 50))
+
+- code: E0005
+  title: A variable has no value yet
+  type: Runtime Error
+  message: "cannot access local variable 'x' where it is not associated with a value"
+  summary: >
+    set! changes a variable that already exists. This one was never defined.
+  fix: >
+    Define it at the top of the sketch, then change it with set!.
+  before: |
+    (import (processing))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (set! x (+ x 1))
+      (ellipse x 150 50 50))
+  after: |
+    (import (processing))
+
+    (define x 0)
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (set! x (+ x 1))
+      (ellipse x 150 50 50))
+
+- code: E0006
+  title: A function got too few arguments
+  type: Runtime Error
+  message: "draw_ball() missing 1 required positional argument: 'y'"
+  summary: >
+    A function needs a value for each of its parameters, and the call left one
+    out.
+  fix: >
+    Pass every argument. The message names the one that's missing.
+  before: |
+    (import (processing))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw-ball x y)
+      (ellipse x y 20 20))
+
+    (define (draw)
+      (draw-ball 100))
+  after: |
+    (import (processing))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw-ball x y)
+      (ellipse x y 20 20))
+
+    (define (draw)
+      (draw-ball 100 150))
+  notes: >
+    The console shows dashes as underscores, so draw-ball reads draw_ball.
+
+- code: E0007
+  title: A vector was read outside its items
+  type: Runtime Error
+  message: "vector-ref: index 2 out of range for a vector of length 2"
+  summary: >
+    A vector of length 2 has items 0 and 1. The loop went one step too far.
+  fix: >
+    Stop when i reaches the length: (>= i (vector-length xs)).
+  before: |
+    (import (processing))
+
+    (define xs (vector 10 50))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (do ((i 0 (+ i 1))) ((> i 2))
+        (ellipse (vector-ref xs i) 150 20 20)))
+  after: |
+    (import (processing))
+
+    (define xs (vector 10 50))
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (do ((i 0 (+ i 1))) ((>= i (vector-length xs)))
+        (ellipse (vector-ref xs i) 150 20 20)))
+
+- code: E0008
+  title: Text can't be joined with +
+  type: Runtime Error
+  message: "can only concatenate str (not \"int\") to str"
+  summary: >
+    + is for numbers. A string and a number don't add up to text on their own.
+  fix: >
+    Join text with string-append, and turn the number into text with
+    number->string first.
+  before: |
+    (import (processing))
+
+    (define score 5)
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (background 20)
+      (text (+ "Score: " score) 20 40))
+  after: |
+    (import (processing))
+
+    (define score 5)
+
+    (define (setup)
+      (size 400 300))
+
+    (define (draw)
+      (background 20)
+      (text (string-append "Score: " (number->string score)) 20 40))

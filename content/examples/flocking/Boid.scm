@@ -1,14 +1,3 @@
-;; Flocking
-;; by Daniel Shiffman.
-;;
-;; An implementation of Craig Reynold's Boids program to simulate
-;; the flocking behavior of birds. Each boid steers itself based on
-;; rules of avoidance, alignment, and coherence.
-;;
-;; Click the mouse to add a new boid.
-
-(import (processing))
-
 ; The Boid class
 
 (define-record-type boid (make-boid-record position velocity acceleration r maxforce maxspeed)
@@ -198,38 +187,3 @@
      ; Steer towards the position
      (boid-seek self sum))
     (else (PVector 0 0))))
-
-; The Flock (a list of Boid objects)
-
-(define-record-type flock (make-flock-record boids)
-  flock?
-  (boids flock-boids set-flock-boids!))
-
-; An ArrayList for all the boids
-(define (make-flock)
-  (let ((self (make-flock-record #f)))
-    (set-flock-boids! self (list))  ; Initialize the ArrayList
-    self))
-
-(define (flock-run self)
-  (for-each (lambda (b)
-              ; Passing the entire list of boids to each boid individually
-              (boid-run b (flock-boids self)))
-            (flock-boids self)))
-
-(define (flock-add-boid self b)
-  (set-flock-boids! self (append (flock-boids self) (list b))))
-
-(define flock #f)
-
-(define (setup)
-  (size 640 360)
-  (set! flock (make-flock))
-  ; Add an initial set of boids into the system
-  (do ((i 0 (+ i 1))) ((>= i 150))
-    (flock-add-boid flock (make-boid (/ width 2) (/ height 2)))))
-
-(define (draw) (background 50) (flock-run flock))
-
-; Add a new boid into the System
-(define (mouse-pressed) (flock-add-boid flock (make-boid mouse-x mouse-y)))

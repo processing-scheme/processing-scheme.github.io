@@ -82,7 +82,7 @@
   <div class="content">
     <h1>Reflection2</h1>
     <div class="preview-wrap" style="aspect-ratio:640/360;max-width:640px;"><iframe id="sketch-frame" width="640" height="360" style="display:block;border:none;"></iframe></div>
-<script>(function(){const iframe=document.getElementById('sketch-frame');const doc=iframe.contentDocument||iframe.contentWindow.document;doc.open();doc.write(`<!DOCTYPE html><html><head><style>*{margin:0;padding:0;}body{overflow:hidden;}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"><\/script></head><body><script>class Ground {
+<script>(function(){const iframe=document.getElementById('sketch-frame');const doc=iframe.contentDocument||iframe.contentWindow.document;doc.open();doc.write(`<!DOCTYPE html><html><head><style>*{margin:0;padding:0;}body{overflow:hidden;}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"><\/script><script src="../assets/p5-frame-rate.js"><\/script></head><body><script>class Ground {
   constructor(x1, y1, x2, y2) {
     this.x1 = x1;
     this.y1 = y1;
@@ -230,7 +230,6 @@ function draw() {
   vertex(ground[0].x1, height);
   endShape(CLOSE);
 }<\/script></body></html>`);doc.close();})();</script>
-    <p>Scheme Mode 0.1.0 runs the first tab only. To run this one, paste the files into a single tab, in this order.</p>
     <div class="files">
     <div class="file-tabs"><button type="button" class="file-tab" aria-pressed="true" onclick="showFile(0)">Reflection2.scm</button><button type="button" class="file-tab" aria-pressed="false" onclick="showFile(1)">Ground.scm</button><button type="button" class="file-tab" aria-pressed="false" onclick="showFile(2)">Orb.scm</button><button type="button" class="file-expand" onclick="toggleAllFiles()">Expand all</button></div>
     <div class="file-panel active"><h2 class="file-name">Reflection2.scm</h2>
@@ -429,7 +428,7 @@ function toggleAllFiles() {
 <footer>
   <p>Scheme Mode for Processing</p>
   <p class="footer-contact">
-    <a href="mailto:hello@llamasjc.com">hello@llamasjc.com</a>
+    <a href="mailto:jose@llamasj.com">jose@llamasj.com</a>
     <span class="footer-sep">&middot;</span>
     <a href="https://discord.gg/vShSrPegJT">Discord</a>
   </p>

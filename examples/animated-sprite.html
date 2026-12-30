@@ -70,18 +70,22 @@
   <div class="content">
     <h1>Animated Sprite</h1>
     <div class="preview-wrap" style="aspect-ratio:640/360;max-width:640px;"><iframe id="sketch-frame" width="640" height="360" style="display:block;border:none;"></iframe></div>
-<script>(function(){const iframe=document.getElementById('sketch-frame');const doc=iframe.contentDocument||iframe.contentWindow.document;doc.open();doc.write(`<!DOCTYPE html><html><head><style>*{margin:0;padding:0;}body{overflow:hidden;}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"><\/script></head><body><script>let animation1 = null;
+<script>(function(){const iframe=document.getElementById('sketch-frame');const doc=iframe.contentDocument||iframe.contentWindow.document;doc.open();doc.write(`<!DOCTYPE html><html><head><style>*{margin:0;padding:0;}body{overflow:hidden;}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"><\/script><script src="../assets/p5-frame-rate.js"><\/script></head><body><script>let animation1 = null;
 let animation2 = null;
 let xpos;
 let ypos;
 let drag = 30.0;
 
+function preload() {
+    animation1 = new Animation("PT_Shifty_", 38);
+    animation2 = new Animation("PT_Teddy_", 60);
+}
+
 function setup() {
     createCanvas(640, 360);
     background(255, 204, 0);
     frameRate(24);
-    animation1 = new Animation("PT_Shifty_", 38);
-    animation2 = new Animation("PT_Teddy_", 60);
+    xpos = 0;
     ypos = height * 0.25;
 }
 
@@ -104,7 +108,7 @@ class Animation {
         this.frame = 0;
         for (let i = 0; i < count; i++) {
             let filename = prefix + nf(i, 4) + ".gif";
-            this.images.push(loadImage(filename));
+            this.images.push(loadImage("https://processing-scheme.github.io/assets/data/" + filename));
         }
     }
 
@@ -194,7 +198,7 @@ class Animation {
 <footer>
   <p>Scheme Mode for Processing</p>
   <p class="footer-contact">
-    <a href="mailto:hello@llamasjc.com">hello@llamasjc.com</a>
+    <a href="mailto:jose@llamasj.com">jose@llamasj.com</a>
     <span class="footer-sep">&middot;</span>
     <a href="https://discord.gg/vShSrPegJT">Discord</a>
   </p>

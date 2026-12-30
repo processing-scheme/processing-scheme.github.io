@@ -82,7 +82,7 @@
   <div class="content">
     <h1>Smoke Particle System</h1>
     <div class="preview-wrap" style="aspect-ratio:640/360;max-width:640px;"><iframe id="sketch-frame" width="640" height="360" style="display:block;border:none;"></iframe></div>
-<script>(function(){const iframe=document.getElementById('sketch-frame');const doc=iframe.contentDocument||iframe.contentWindow.document;doc.open();doc.write(`<!DOCTYPE html><html><head><style>*{margin:0;padding:0;}body{overflow:hidden;}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"><\/script></head><body><script>// A simple Particle class, renders the particle as an image
+<script>(function(){const iframe=document.getElementById('sketch-frame');const doc=iframe.contentDocument||iframe.contentWindow.document;doc.open();doc.write(`<!DOCTYPE html><html><head><style>*{margin:0;padding:0;}body{overflow:hidden;}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"><\/script><script src="../assets/p5-frame-rate.js"><\/script></head><body><script>// A simple Particle class, renders the particle as an image
 
 class Particle {
   constructor(l, img_) {
@@ -219,7 +219,6 @@ function drawVector(v, loc, scayl) {
   line(len, 0, len - arrowsize, -arrowsize / 2);
   pop();
 }<\/script></body></html>`);doc.close();})();</script>
-    <p>Scheme Mode 0.1.0 runs the first tab only. To run this one, paste the files into a single tab, in this order.</p>
     <div class="files">
     <div class="file-tabs"><button type="button" class="file-tab" aria-pressed="true" onclick="showFile(0)">Smoke_Particle_System.scm</button><button type="button" class="file-tab" aria-pressed="false" onclick="showFile(1)">Particle.scm</button><button type="button" class="file-tab" aria-pressed="false" onclick="showFile(2)">Particle_System.scm</button><button type="button" class="file-expand" onclick="toggleAllFiles()">Expand all</button></div>
     <div class="file-panel active"><h2 class="file-name">Smoke_Particle_System.scm</h2>
@@ -392,7 +391,7 @@ function toggleAllFiles() {
 <footer>
   <p>Scheme Mode for Processing</p>
   <p class="footer-contact">
-    <a href="mailto:hello@llamasjc.com">hello@llamasjc.com</a>
+    <a href="mailto:jose@llamasj.com">jose@llamasj.com</a>
     <span class="footer-sep">&middot;</span>
     <a href="https://discord.gg/vShSrPegJT">Discord</a>
   </p>
